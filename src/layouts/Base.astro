@@ -16,7 +16,7 @@ validateProfile();
 const navigation=(await availablePages()).map(key=>({path:`${key}/`,...pages[key]}));
 const canonical=new URL(localized(locale,path),Astro.site);
 const summary=description || (ar?'معاذ الحارثي، طالب علوم حاسب بجامعة الطائف وحاصل على شهادة Google Data Analytics، يستهدف فرص محلل بيانات.':'Muath Alharthi, a Computer Science student at Taif University and Google Data Analytics certificate holder, working toward a Data Analyst role.');
-const indexable=import.meta.env.ALLOW_INDEXING && !import.meta.env.DEV && path!=='404/';
+const indexable=__PORTFOLIO_INDEXING__ && !import.meta.env.DEV && path!=='404/';
 const ogImage=new URL(withBase('social/og-'+locale+'.png'),Astro.site);
 const structuredData={'@context':'https://schema.org','@type':'Person',name:'Muath Muslih Alharthi',url:new URL(localized(locale),Astro.site).href,sameAs:profile.social.map(link=>link.url),knowsAbout:['Data Analytics','Computer Science']};
 ---
