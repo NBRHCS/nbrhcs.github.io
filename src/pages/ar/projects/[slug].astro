@@ -1,0 +1,6 @@
+---
+import ProjectPage from '../../../components/projects/ProjectPage.astro';
+import {projectRoutes} from '../../../utils/projects';
+export async function getStaticPaths(){return projectRoutes('ar')}
+---
+<ProjectPage {...Astro.props}/>

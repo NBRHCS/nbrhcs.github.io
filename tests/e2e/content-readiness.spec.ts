@@ -1,0 +1,23 @@
+import {test,expect} from '@playwright/test';
+test('Arabic readability and factual content',async({page})=>{
+ await page.setViewportSize({width:390,height:844});await page.goto('/ar/');
+ await expect(page.locator('.career-target')).toContainText('أستهدف');
+ const database=page.locator('.skills article').filter({hasText:'قواعد البيانات'});await expect(database).toContainText('SQL');await expect(database).toContainText('MySQL');
+ await expect(page.locator('.certifications')).toContainText('Google');await expect(page.locator('.certifications time')).toHaveAttribute('datetime',/2026-12-08/);
+ await expect(page.locator('#contact a[href^="mailto:"]')).toHaveAttribute('href','mailto:Kingwor2016@gmail.com');
+ expect(await page.locator('.button').first().evaluate(el=>parseFloat(getComputedStyle(el).fontSize))).toBeGreaterThanOrEqual(16);
+ await page.evaluate(()=>document.documentElement.style.fontSize='125%');expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
+ await expect(page.locator('.review-note,.work-preview')).toHaveCount(0);
+});
+test('real project, no unfinished credentials or resume downloads',async({page})=>{
+ await page.goto('/projects/datarefiner/');await expect(page.locator('main')).toContainText('not benchmarks independently rerun');
+ await expect(page.locator('main')).toContainText('My contribution');await expect(page.locator('main')).not.toContainText('Cyclistic');
+ await page.goto('/resume/');await expect(page.locator('main')).toContainText('Children’s Hospital');await expect(page.locator('a[download]')).toHaveCount(0);
+ await page.goto('/contact/');await expect(page.locator('main a[href="https://github.com/NBRHCS"]')).toBeVisible();
+});
+test('reduced motion and local metadata',async({page})=>{
+ await page.emulateMedia({reducedMotion:'reduce'});await page.goto('/ar/');
+ await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content','noindex,nofollow');
+ await expect(page.locator('meta[property="og:locale"]')).toHaveAttribute('content','ar_SA');
+ expect(await page.evaluate(()=>matchMedia('(prefers-reduced-motion: reduce)').matches)).toBeTruthy();
+});

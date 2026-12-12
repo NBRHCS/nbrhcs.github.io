@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import Projects from '../components/pages/Projects.astro';
+import About from '../components/pages/About.astro';
+import Resume from '../components/pages/Resume.astro';
+import Contact from '../components/pages/Contact.astro';
+import {pages,type PageKey} from '../data/pages';
+import type {Locale} from '../utils/urls';
+import {availablePages} from '../utils/readiness';
+export async function getStaticPaths(){
+ const ready=await availablePages();
+ return (['en','ar'] as const).flatMap(locale=>ready.map(key=>({params:{route:`${locale==='ar'?'ar/':''}${key}`},props:{locale,page:key}})));
+}
+interface Props {locale:Locale;page:PageKey}
+const {locale,page}=Astro.props;
+const components={projects:Projects,about:About,resume:Resume,contact:Contact};
+const Content=components[page];const meta=pages[page];
+---
+<Base locale={locale} path={`${page}/`} title={`${meta[locale]} — ${locale==='ar'?'معاذ الحارثي':'Muath Alharthi'}`} description={meta.description[locale]}><main id="main"><Content locale={locale}/></main></Base>

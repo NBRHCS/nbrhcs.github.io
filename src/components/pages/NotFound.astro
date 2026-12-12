@@ -1,0 +1,8 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHeading from '../PageHeading.astro';
+import {localized,type Locale} from '../../utils/urls';
+interface Props {locale:Locale}
+const {locale}=Astro.props;const ar=locale==='ar';
+---
+<Base locale={locale} path="404/" title={ar?'الصفحة غير موجودة — معاذ الحارثي':'Page not found — Muath Alharthi'}><main id="main" class="not-found"><PageHeading eyebrow="404" title={ar?'لنعد إلى مسار واضح.':'Back to a clearer path.'} description={ar?'الصفحة التي تبحث عنها غير موجودة أو تغير عنوانها.':'The page you’re looking for does not exist or its address has changed.'}/><div class="actions"><a class="button" href={localized(locale)}>{ar?'العودة للرئيسية':'Back to home'}</a><a class="text-link" href={localized(ar?'en':'ar')}>{ar?'English home':'الرئيسية بالعربية'}</a></div></main></Base>

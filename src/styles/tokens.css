@@ -1,0 +1,3 @@
+:root{color-scheme:dark;--bg:#201F1C;--surface:#2D2B26;--border:#49443C;--accent:#B19B83;--text:#EAE5DB;--muted:#B8AFA0;--display:'Cormorant Garamond',Georgia,serif;--body:'Inter',sans-serif;--gutter:clamp(1.25rem,5vw,6rem)}
+:root[data-theme='light']{color-scheme:light;--bg:#F3F0E9;--surface:#E4DFD5;--border:#A69B89;--accent:#826B58;--text:#292824;--muted:#6D675D}
+html[lang='ar']{--display:'IBM Plex Sans Arabic',sans-serif;--body:'IBM Plex Sans Arabic',sans-serif}

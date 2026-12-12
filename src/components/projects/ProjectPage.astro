@@ -1,0 +1,14 @@
+---
+import {render} from 'astro:content';
+import ProjectDetail from '../../layouts/ProjectDetail.astro';
+import type {Project} from '../../utils/projects';
+interface Props {project:Project;counterpart:Project;translationPath:string}
+const {project,counterpart,translationPath}=Astro.props;
+const {Content,headings}=await render(project);
+const other=await render(counterpart);
+const sections=headings.filter(h=>h.depth===2);
+const translated=other.headings.filter(h=>h.depth===2);
+if (sections.length!==translated.length) throw new Error('Match translated H2 sections in both languages');
+const paired = sections.map((h,i)=>({slug:h.slug,target:translated[i].slug}));
+---
+<ProjectDetail locale={project.data.locale} project={project} translationPath={translationPath} headings={headings}>{paired.map(pair=><span hidden data-section={pair.slug} data-translation={pair.target}/>)}<Content/></ProjectDetail>

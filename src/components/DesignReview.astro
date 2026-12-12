@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import Monogram from './Monogram.astro';
+import type {Locale} from '../utils/urls';
+interface Props {locale:Locale}
+const {locale}=Astro.props;const ar=locale==='ar';
+---
+<Base locale={locale} title={ar?'الهوية المعتمدة — معاذ الحارثي':'Approved identity — Muath Alharthi'} path="design-review/">
+ <main id="main" class="identity-page">
+  <header class="page-heading"><span class="eyebrow">{ar?'الهوية الرسمية المعتمدة':'The approved identity'}</span><h1>{ar?'وضوح. هدوء. شخصية.':'Clarity. Quietly expressed.'}</h1><p class="muted">Cormorant Garamond · IBM Plex Sans Arabic · Open geometry MA</p></header>
+  <section class="identity-lockup" aria-label={ar?'الشعار والاسم':'Logo and name'}><Monogram/><div><p class="identity-name" lang="en" dir="ltr">Muath Alharthi</p><p lang="ar" dir="rtl" class="identity-arabic">معاذ الحارثي</p></div></section>
+  <section class="identity-type section"><div><span class="eyebrow">Cormorant Garamond</span><h2 lang="en" dir="ltr">A perspective<br/>through <em>data.</em></h2></div><div lang="ar" dir="rtl"><span class="eyebrow">IBM Plex Sans Arabic</span><h2 class="identity-arabic">رؤية أعمق<br/>عبر البيانات.</h2></div></section>
+  <section class="section"><h2>{ar?'هوية واحدة في الوضعين':'One identity, two expressions'}</h2><div class="identity-marks"><div class="identity-dark"><Monogram/><span>Dark / داكن</span></div><div class="identity-light"><Monogram/><span>Light / فاتح</span></div></div><p class="muted">{ar?'شعار هندسي أحادي اللون. ألوان هادئة. المحتوى أولًا.':'A monochrome geometric mark. A restrained palette. Content first.'}</p></section>
+ </main>
+</Base>

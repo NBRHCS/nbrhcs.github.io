@@ -1,0 +1,50 @@
+/* Content readiness: same approved typefaces, tokens and editorial composition. */
+.eyebrow,.pill,.footer,.art figcaption,.review-note{font-size:.875rem;line-height:1.65}
+.art figcaption{flex-wrap:wrap;gap:.25rem 1rem}
+.career-target{font-size:1rem;color:var(--muted);margin-block:-1.5rem 2.5rem;line-height:1.8}
+.skills{grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem 8%}
+.skills article{padding-block:.5rem 1rem;border-bottom:1px solid var(--border)}
+.contact-summary{display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:start}
+.contact-summary h2{margin-top:1rem}.contact-summary p{max-width:32rem}
+.summary-links{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:1rem 1.5rem}
+.summary-links a{overflow-wrap:anywhere;display:inline-block;font-size:1rem}
+.certificate-row{display:grid;grid-template-columns:minmax(160px,1fr) minmax(0,2fr);gap:6%;align-items:start;padding-block:2rem;border-bottom:1px solid var(--border)}
+.certificate-row img{width:100%;height:auto;object-fit:contain}
+.certificate-row h3{font:400 clamp(1.8rem,3vw,2.7rem)/1.35 var(--display);margin-block:.8rem}
+html[lang='ar'] .certificate-row h3{line-height:1.65}
+@media(max-width:767px){
+ .career-target{margin-block:-1rem 2rem}
+ .skills,.contact-summary,.certificate-row{grid-template-columns:1fr;gap:1.5rem}
+ .eyebrow,.pill,.footer,.art figcaption,.review-note{font-size:.9375rem}
+ .review-note{padding-block:.65rem}
+ html[lang='ar'] .eyebrow,html[lang='ar'] .pill,html[lang='ar'] .footer,html[lang='ar'] .review-note{font-size:1rem;line-height:1.8}
+ html[lang='ar'] .text-link,html[lang='ar'] .button,html[lang='ar'] .breadcrumb,html[lang='ar'] .toc a,html[lang='ar'] .tool-list li,html[lang='ar'] .project-meta time{font-size:1rem;line-height:1.8}
+ html[lang='ar'] .muted{line-height:1.9}
+ .contact-summary .summary-links{gap:1.25rem}
+}
+
+.training-list{margin:0;padding-inline-start:1.25rem;line-height:1.9}.training-list li{margin-block:0 1rem}.summary-links a{min-height:44px;align-content:center}.certificate-row img{border:1px solid var(--border)}
+@media(max-width:767px){.actions{gap:1.25rem 1.5rem}.training-list{margin-top:1rem}.contact-links a{min-height:44px}html[lang="ar"] .hero-copy h2{line-height:1.6;text-wrap:balance}}
+@media print{:root,:root[data-theme="dark"],:root[data-theme="light"]{--bg:#fff;--surface:#fff;--text:#000;--muted:#333;--accent:#333;--border:#999;color-scheme:light}.wrap{max-width:none;margin:0;padding:0}.section{padding-block:1.5rem}.certificate-row img{max-width:200px}.resume-row{padding-block:1rem}}
+
+.metrics dl {display:flex;flex-wrap:wrap;gap:2rem;margin-block:1rem}
+.metrics dd {font-size:1.4rem;font-variant-numeric:tabular-nums}
+.metrics h2 {font-size:1.65rem}
+.contact-links [data-copy] {cursor:pointer;font:inherit;min-height:44px}
+.contact-links [hidden] {display:none}
+.contact-links li {flex-wrap:wrap}
+@media (max-width:600px){
+ .hero .actions {flex-wrap:wrap;gap:1rem}
+ .project-row p {margin-block:.75rem}
+ .metrics dl {gap:.75rem}
+}
+@page {size:A4;margin:14mm}
+@media print {
+ html:has(.resume-sheet) {color-scheme:light;--text:#111;--muted:#333;--bg:white;--border:#ccc}
+ body:has(.resume-sheet) :is(.nav,.skip,.footer,.button,.eyebrow,img,svg){display:none!important}
+ body:has(.resume-sheet) main * {font-size:10pt!important;line-height:1.35!important;padding-block:0!important;margin-block:2pt!important;gap:4pt!important;color:#111!important}
+ body:has(.resume-sheet) main :is(h1,h2) {font-size:15pt!important}
+ body:has(.resume-sheet) :is(.resume-row,.section){break-inside:avoid}
+}
+
+.resume-links {display:flex; flex-wrap:wrap; gap:.5rem 1rem; overflow-wrap:anywhere}

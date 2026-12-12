@@ -1,0 +1,16 @@
+---
+import Training from '../sections/Training.astro';
+import PageHeading from '../PageHeading.astro';
+import Certifications from '../sections/Certifications.astro';
+import {profile} from '../../data/profile';
+import type {Locale} from '../../utils/urls';
+interface Props {locale:Locale}
+const {locale}=Astro.props;const ar=locale==='ar';
+---
+<PageHeading eyebrow={ar?'نبذة عني':'About'} title={ar?'فضول يقود إلى فهم أعمق.':'Curiosity, with a sense of purpose.'}/>
+<section class="section about-grid"><h2>{profile.name[locale]}</h2><div class="prose"><p>{ar?'أدرس علوم الحاسب في جامعة الطائف، وأركز مساري المهني على تحليل البيانات. أهتم باستكشاف الأنماط وفهم المشكلات وشرح الأفكار بوضوح.':'I study Computer Science at Taif University, with a career focus on Data Analytics. I’m interested in exploring patterns, understanding problems and communicating ideas clearly.'}</p><p class="muted">{ar?'في مشروع التخرج DataRefiner، شاركت في فحص البيانات ضمن فريق إدخال البيانات والتحقق من القواعد. وفي مستشفى الأطفال بالطائف، ساعدت المستخدمين على حل مشكلات البرامج والأجهزة.':'For my graduation project, DataRefiner, I examined data as part of the Data Input and Rule Checks team. During my internship at the children’s hospital in Taif, I helped users resolve hardware and software issues.'}</p></div></section>
+<section class="section"><div class="section-head"><h2>{ar?'أدوات تعلّمتها.':'A growing toolkit.'}</h2><span class="eyebrow">{ar?'تقنيات درستها':'Technologies studied'}</span></div><div class="skills">{profile.skills.map(group=><article><h3>{group[locale]}</h3><p dir="ltr">{group.items.join(' · ')}</p></article>)}</div></section>
+<section class="section about-grid"><h2>{ar?'التعليم.':'Education.'}</h2><div><h3>{profile.university[locale]}</h3><p class="muted">{profile.educationStatus[locale]}</p></div></section>
+<Certifications locale={locale}/>
+
+<Training locale={locale}/>

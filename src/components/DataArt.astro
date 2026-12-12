@@ -1,0 +1,15 @@
+---
+import type {Locale} from '../utils/urls';
+interface Props {locale?:Locale}
+const {locale='en'}=Astro.props;
+---
+<figure class="art">
+ <svg viewBox="0 0 600 450" fill="none" aria-hidden="true">
+  <defs><clipPath id="art-clip"><rect width="600" height="450"/></clipPath></defs>
+  <g clip-path="url(#art-clip)" stroke="var(--accent)" stroke-width=".8">
+   {Array.from({length:38},(_,i)=><ellipse cx={300+i*1.6} cy={225-i*.4} rx={65+i*6.4} ry={42+i*4.3} transform={`rotate(${-32+i*1.1} 300 225)`} opacity={.25+i*.016}/>)}
+   <path d="M40 225H560M300 35V415" opacity=".18"/>
+  </g>
+ </svg>
+ <figcaption><span>{locale==='ar'?'شكل / منظور':'FORM / PERSPECTIVE'}</span><span>{locale==='ar'?'تكوين هندسي مجرد':'Abstract geometry'}</span></figcaption>
+</figure>

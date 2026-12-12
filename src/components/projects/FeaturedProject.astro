@@ -1,0 +1,13 @@
+---
+import type {Locale} from '../../utils/urls';
+import {publishedProjects} from '../../utils/projects';
+import ProjectCard from './ProjectCard.astro';
+interface Props {locale:Locale}
+const {locale}=Astro.props;const ar=locale==='ar';
+const projects=await publishedProjects(locale);
+const featured=projects.find(project=>project.data.featured) ?? projects[0];
+---
+{featured && <section class="section" id="work" aria-labelledby="work-title">
+ <div class="section-head"><h2 id="work-title">{ar?'الأعمال المختارة.':'Selected work.'}</h2><span class="eyebrow">{ar?'من السؤال إلى الفهم':'From a question to understanding'}</span></div>
+ <ProjectCard project={featured}/>
+</section>}

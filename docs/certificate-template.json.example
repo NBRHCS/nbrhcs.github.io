@@ -1,0 +1,12 @@
+{
+  "name": {"en": "Exact verified title", "ar": "العنوان العربي المعتمد"},
+  "issuer": {"en": "Actual issuer", "ar": "الجهة المانحة الفعلية"},
+  "type": "professional-certificate",
+  "issuedAt": "YYYY-MM-DD",
+  "verificationUrl": "https://REPLACE-WITH-ACTUAL-VERIFICATION-URL",
+  "image": "./certificate.webp",
+  "imageAlt": {"en": "Meaningful description of the actual certificate", "ar": "وصف الشهادة الفعلية"},
+  "relatedSkills": [],
+  "verified": false,
+  "status": "draft"
+}

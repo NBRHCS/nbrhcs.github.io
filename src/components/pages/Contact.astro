@@ -1,0 +1,37 @@
+---
+import PageHeading from '../PageHeading.astro';
+import {profile} from '../../data/profile';
+import {localized,type Locale} from '../../utils/urls';
+interface Props {locale:Locale}
+const {locale}=Astro.props;const ar=locale==='ar';
+---
+<PageHeading eyebrow={ar?'التواصل':'Contact'} title={ar?'بداية حوار مهني.':'A thoughtful conversation.'} description={ar?'فرص في تحليل البيانات، وتبادل المعرفة والأفكار.':'Data analytics opportunities, shared knowledge and ideas.'}/>
+<section class="contact-content section">
+ {profile.email || profile.social.length ? <ul class="contact-links">{profile.email && <li><span class="eyebrow">{ar?'البريد المهني':'Professional email'}</span><a href={`mailto:${profile.email}`}><bdi>{profile.email}</bdi></a>
+ <button hidden class="text-link" data-copy>{ar?'نسخ البريد':'Copy email'}</button>
+ <span role="status" aria-live="polite"></span></li>}{profile.social.map(item=><li><a href={item.url} rel="noopener noreferrer">{item.label}</a></li>)}</ul> : <div class="empty-state"><h2>{ar?'قنوات التواصل قيد الإعداد.':'Contact details are being prepared.'}</h2><p class="muted">{ar?'ستُضاف وسائل التواصل المهنية المعتمدة هنا عند توفرها.':'Approved professional contact channels will be added here when available.'}</p></div>}
+ <a class="text-link" href={localized(locale,'about/')}>{ar?'المزيد عن خلفيتي':'More about my background'}</a>
+</section>
+
+<script>
+ const copy = document.querySelector<HTMLButtonElement>('[data-copy]');
+ const address = document.querySelector<HTMLAnchorElement>('a[href^="mailto:"]');
+ const status = document.querySelector<HTMLElement>('.contact-links [role="status"]');
+ if (copy && address && status) {
+   copy.hidden=false;
+   const ar=document.documentElement.lang==='ar';
+   copy.addEventListener('click',async()=>{
+     try {
+       await navigator.clipboard.writeText(address.textContent.trim());
+       status.textContent=ar?'تم النسخ':'Email copied';
+     } catch {
+       const range=document.createRange();
+       range.selectNodeContents(address);
+       const selection=window.getSelection();
+       selection?.removeAllRanges();
+       selection?.addRange(range);
+       status.textContent=ar?'انسخ العنوان المحدد يدويًا':'Copy the selected address manually';
+     }
+   });
+ }
+</script>

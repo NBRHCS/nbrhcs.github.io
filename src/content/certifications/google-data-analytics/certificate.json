@@ -1,0 +1,29 @@
+{
+  "name": {
+    "en": "Google Data Analytics Professional Certificate",
+    "ar": "شهادة Google المهنية في تحليل البيانات"
+  },
+  "issuer": {
+    "en": "Google · Coursera",
+    "ar": "Google · Coursera"
+  },
+  "type": "professional-certificate",
+  "issuedAt": "2026-12-08",
+  "verificationUrl": "https://www.coursera.org/verify/professional-cert/N4WE6TVEQSH0",
+  "image": "./certificate.webp",
+  "imageAlt": {
+    "en": "Google Data Analytics certificate awarded to Muath Muslih Alharthi on 8 December 2026",
+    "ar": "شهادة Google Data Analytics باسم معاذ مصلح الحارثي بتاريخ 8 ديسمبر 2026"
+  },
+  "relatedSkills": [
+    "Data Cleaning",
+    "Data Analysis",
+    "Data Visualization",
+    "SQL",
+    "Spreadsheets",
+    "Tableau",
+    "Python"
+  ],
+  "verified": true,
+  "status": "published"
+}

@@ -1,0 +1,43 @@
+---
+slug: replace-with-real-project-slug
+title: "Replace with verified project title"
+summary: "Replace with a factual executive summary."
+locale: en
+translationKey: replace-with-shared-project-key
+status: draft
+featured: false
+category: "Data Analytics"
+tools: []
+# publishedAt: YYYY-MM-DD (required before published)
+# coverImage: ./cover.webp
+# coverAlt: "Meaningful description of the real project image"
+# repository: https://github.com/...
+# liveDemo: https://...
+keyFindings: []
+---
+
+{/* Authoring template only. Do not publish these instructions as a project. */}
+
+## Project overview
+Describe actual scope and contribution.
+
+## Business problem
+State the real question and intended audience.
+
+## Dataset and source
+Cite provenance, access terms, time period and relevant fields.
+
+## Data quality
+Explain missingness, duplicates, cleaning and validation.
+
+## Analytical methodology
+Describe reproducible steps and actual tool usage.
+
+## Visualizations and dashboard
+Include only real charts and permitted screenshots, with explanatory alt text.
+
+## Recommendations
+Connect recommendations to supported findings.
+
+## Limitations
+State uncertainty, scope limits and unresolved issues.

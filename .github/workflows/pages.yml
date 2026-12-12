@@ -1,0 +1,66 @@
+name: Publish GitHub Pages (manual only)
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_publish:
+        description: 'I approve publishing the reviewed website publicly'
+        required: true
+        type: boolean
+        default: false
+      allow_indexing:
+        description: 'Allow search-engine indexing of this public deployment'
+        required: true
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: false
+env:
+  ASTRO_TELEMETRY_DISABLED: '1'
+jobs:
+  build:
+    permissions:
+      contents: read
+      pages: read
+    if: inputs.confirm_publish && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.24.0'
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run test:content
+      - name: Build and test local non-indexable output
+        run: npm run build && npm run test:release
+      - run: npx playwright install --with-deps chromium firefox webkit
+      - run: npm run test:e2e
+      - run: npm audit --audit-level=high
+      - uses: actions/configure-pages@v5
+        id: pages
+      - name: Build deployment artifact
+        env:
+          SITE_URL: ${{ steps.pages.outputs.origin }}
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}/
+          ALLOW_INDEXING: ${{ inputs.allow_indexing }}
+        run: npm run build && npm run test:release
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment

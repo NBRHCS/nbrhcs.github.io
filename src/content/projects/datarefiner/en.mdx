@@ -1,0 +1,53 @@
+---
+slug: datarefiner
+title: DataRefiner
+summary: "A university team project for cleaning SQL, CSV and Excel data, combining rule checks and local AI with human approval."
+locale: en
+translationKey: datarefiner
+status: published
+featured: true
+category: "Graduation project · Team project"
+tools: [SQL, Excel, Python, Pandas, MySQL]
+publishedAt: 2026-12-12
+keyFindings:
+  - "I examined data using my knowledge of Excel and SQL as part of the Data Input and Rule Checks team."
+  - "In the team’s test on 10,025 rows, the system detected 318 of 335 planted issues in 27 seconds."
+---
+
+## Context
+
+DataRefiner is a graduation project at Taif University, presented in December 2026. The team developed a local application for inspecting and cleaning SQL, CSV and Excel datasets. Its workflow combines deterministic checks with on-device AI suggestions, while a person approves each correction.
+
+
+
+## My contribution
+
+My contribution focused on analyzing and examining data using my knowledge of Excel and SQL. The defense presentation places me in the **Data Input and Rule Checks** workstream with a teammate. That workstream covers file validation, loading a working copy, and checks for missing values and exact duplicate records.
+
+The team developed the architecture, interface and AI module and conducted the tests.
+
+## Problem and approach
+
+The project addresses missing values, duplicate records, inconsistent formats and numeric anomalies. According to the defense presentation, uploaded data is loaded into an isolated working copy so corrections do not overwrite the original upload.
+
+The rule checks identify null, empty or whitespace-only values and records that match across all fields except their identifiers. The AI stage examines anomalies and formats, then suggests corrections for human review. The reviewed presentation describes processing the first sheet of an Excel workbook.
+
+## Reported results
+
+The team’s defense presentation reports a stress test on **10,025 rows in 27 seconds**, using an Intel Core i5-14600KF and 32 GB DDR5 RAM. Of **335 deliberately planted issues**, the system detected **318**: all planted missing values, exact duplicates and format issues, plus 23 of 40 numeric anomalies. It reports no false alarms in that test.
+
+The presentation also reports **24 passing automated tests**. These are results reported by the project team, not benchmarks independently rerun for this portfolio. They do not establish general accuracy on other datasets or hardware.
+
+## Limitations
+
+- Seventeen numeric anomalies were missed because they fell below the configured statistical threshold.
+- Valid-looking incorrect values and near-duplicates can be missed.
+- Text such as “N/A” is not automatically treated as missing.
+- Only the first worksheet is processed, and ambiguous dates are read month-first.
+- Broader validation requires the original code, datasets and reproducible test instructions.
+
+## Source and scope
+
+This case study is based on the team’s **DataRefiner defense presentation, December 2026**: team roles on pages 2 and 14; input and rule checks on pages 15–18; testing on pages 35 and 37; limitations on page 40. My contribution description also follows my own account of working with the data using Excel and SQL.
+
+

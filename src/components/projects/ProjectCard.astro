@@ -1,0 +1,13 @@
+---
+import {Image} from 'astro:assets';
+import {localized} from '../../utils/urls';
+import type {Project} from '../../utils/projects';
+interface Props {project:Project;heading?:'h2'|'h3'}
+const {project,heading:Heading='h3'}=Astro.props;const d=project.data;const ar=d.locale==='ar';
+---
+<article class="project-row">
+ {d.coverImage && <Image src={d.coverImage} alt={d.coverAlt!} widths={[390,768,1200]} sizes="(max-width: 767px) 90vw, 45vw" class="project-cover"/>}
+ <div><span class="eyebrow">{d.category}</span><Heading><a href={localized(d.locale,`projects/${d.slug}/`)}>{d.title}</a></Heading><p class="muted">{d.summary}</p>
+ {d.keyFindings.slice(0,2).map(item=><p>{item}</p>)}
+ <ul class="tool-list" aria-label={ar?'الأدوات':'Tools'}>{d.tools.map(tool=><li>{tool}</li>)}</ul><a class="text-link" href={localized(d.locale,`projects/${d.slug}/`)}>{ar?'قراءة دراسة الحالة':'Read the case study'}</a></div>
+</article>

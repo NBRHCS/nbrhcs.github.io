@@ -1,0 +1,22 @@
+---
+import {Image} from 'astro:assets';
+import {publishedCertifications} from '../../utils/certifications';
+import {localized,type Locale} from '../../utils/urls';
+interface Props {locale:Locale;limit?:number}
+const {locale,limit}=Astro.props;
+const ar=locale==='ar';
+const all=await publishedCertifications();
+const certificates=limit ? all.slice(0,limit) : all;
+---
+{certificates.length>0 && <section class="section certifications" aria-labelledby="certifications-title">
+ <div class="section-head"><h2 id="certifications-title">{ar?'الشهادات.':'Credentials.'}</h2><span class="eyebrow">{ar?'شهادات موثقة':'Verified credentials'}</span></div>
+ {certificates.map(({data})=><article class="certificate-row">
+  <Image src={data.image} alt={data.imageAlt[locale]} widths={[390,768]} sizes="(max-width: 767px) 90vw, 25vw" loading="lazy"/>
+  <div><span class="eyebrow">{data.type==='professional-certificate'?(ar?'شهادة مهنية':'Professional certificate'):(ar?'شهادة إتمام دورة':'Course completion')}</span>
+   <h3>{data.name[locale]}</h3><p class="muted">{data.issuer[locale]} · <time datetime={data.issuedAt.toISOString()}>{new Intl.DateTimeFormat(ar?'ar':'en',{dateStyle:'long',timeZone:'UTC'}).format(data.issuedAt)}</time></p>
+   {data.relatedSkills.length>0 && <ul class="tool-list" aria-label={ar?'المهارات المرتبطة':'Related skills'}>{data.relatedSkills.map(skill=><li>{skill}</li>)}</ul>}
+   <a class="text-link" href={data.verificationUrl} rel="noopener noreferrer">{ar?'التحقق من الشهادة':'Verify credential'}</a>
+  </div>
+ </article>)}
+ {limit && all.length>limit && <a class="text-link" href={`${localized(locale,'about/')}#certifications-title`}>{ar?'جميع الشهادات':'All credentials'}</a>}
+</section>}

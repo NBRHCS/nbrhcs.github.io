@@ -1,0 +1,79 @@
+---
+import '../styles/global.css';
+import '../styles/refinements.css';
+import '../styles/pages.css';
+import '../styles/readability.css';
+import {availablePages} from '../utils/readiness';
+import {pages} from '../data/pages';
+import {profile} from '../data/profile';
+import {validateProfile} from '../utils/profile-validation';
+import Monogram from '../components/Monogram.astro';
+import {localized, withBase, type Locale} from '../utils/urls';
+interface Props { locale?: Locale; title?: string; path?: string; description?: string; translationPath?: string }
+const {locale='en',title='Muath Alharthi — Data Analytics',path='',description,translationPath=path}=Astro.props;
+const ar=locale==='ar';
+validateProfile();
+const navigation=(await availablePages()).map(key=>({path:`${key}/`,...pages[key]}));
+const canonical=new URL(localized(locale,path),Astro.site);
+const summary=description || (ar?'معاذ الحارثي، طالب علوم حاسب بجامعة الطائف وحاصل على شهادة Google Data Analytics، يستهدف فرص محلل بيانات.':'Muath Alharthi, a Computer Science student at Taif University and Google Data Analytics certificate holder, working toward a Data Analyst role.');
+const indexable=import.meta.env.ALLOW_INDEXING && !import.meta.env.DEV && path!=='404/';
+const ogImage=new URL(withBase('social/og-'+locale+'.png'),Astro.site);
+const structuredData={'@context':'https://schema.org','@type':'Person',name:'Muath Muslih Alharthi',url:new URL(localized(locale),Astro.site).href,sameAs:profile.social.map(link=>link.url),knowsAbout:['Data Analytics','Computer Science']};
+---
+<!doctype html>
+<html lang={locale} dir={ar?'rtl':'ltr'}>
+ <head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>{title}</title><meta name="description" content={summary}/>
+  <meta name="robots" content={indexable?'index,follow':'noindex,nofollow'}/>
+  <meta name="referrer" content="strict-origin-when-cross-origin"/>
+  <meta property="og:type" content="website"/><meta property="og:site_name" content="Muath Alharthi"/>
+  <meta property="og:title" content={title}/><meta property="og:description" content={summary}/><meta property="og:url" content={canonical}/>
+  <meta property="og:locale" content={ar?'ar_SA':'en_US'}/><meta property="og:locale:alternate" content={ar?'en_US':'ar_SA'}/>
+  <meta property="og:image" content={ogImage}/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image:alt" content={profile.name[locale]}/>
+  <meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content={title}/><meta name="twitter:description" content={summary}/><meta name="twitter:image" content={ogImage}/>
+  {path!== '404/' && <script type="application/ld+json" is:inline set:html={JSON.stringify(structuredData).replace(/</g,'\\u003c')}/>}
+  <link rel="icon" type="image/svg+xml" href={withBase('favicon.svg')}/><link rel="canonical" href={canonical}/>
+  <link rel="alternate" hreflang="en" href={new URL(localized('en',ar?translationPath:path),Astro.site)}/><link rel="alternate" hreflang="ar" href={new URL(localized('ar',ar?path:translationPath),Astro.site)}/><link rel="alternate" hreflang="x-default" href={new URL(localized('en',ar?translationPath:path),Astro.site)}/>
+  <script is:inline>try{document.documentElement.dataset.theme=localStorage.getItem('theme')==='light'?'light':'dark'}catch{document.documentElement.dataset.theme='dark'}</script>
+ </head>
+ <body>
+  <a class="skip" href="#main">{ar?'انتقل إلى المحتوى':'Skip to content'}</a>
+  <div class="wrap">
+   <header class="nav">
+    <a class="brand" href={localized(locale)} aria-label={ar?'معاذ الحارثي — الرئيسية':'Muath Alharthi — Home'}><Monogram/><span>{ar?'معاذ الحارثي':'Muath Alharthi'}</span></a>
+    <nav class="navlinks" aria-label={ar?'التنقل الرئيسي':'Main navigation'}>{navigation.map(item=><a href={localized(locale,item.path)} aria-current={path===item.path?'page':undefined}>{item[locale]}</a>)}</nav>
+    <div class="controls">
+     <a class="desktop-language" href={localized(ar?'en':'ar',translationPath)} lang={ar?'en':'ar'} data-language>{ar?'EN':'العربية'}</a>
+     <button class="theme" hidden aria-label={ar?'تفعيل الوضع الفاتح':'Switch to light mode'} data-theme-toggle><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg></button>
+     <details class="mobile-menu">
+      <summary aria-label={ar?'قائمة التنقل':'Navigation menu'}><span>{ar?'القائمة':'Menu'}</span><span aria-hidden="true" class="menu-lines"></span></summary>
+      <nav aria-label={ar?'تنقل الجوال':'Mobile navigation'}><a href={localized(locale)}>{ar?'الرئيسية':'Home'}</a>{navigation.map(item=><a href={localized(locale,item.path)} aria-current={path===item.path?'page':undefined}>{item[locale]}</a>)}<a class="mobile-language" href={localized(ar?'en':'ar',translationPath)} lang={ar?'en':'ar'} data-language>{ar?'English':'العربية'}</a></nav>
+     </details>
+    </div>
+   </header>
+   <slot/>
+   <footer class="footer"><span>Muath Alharthi · {ar?'علوم الحاسب / تحليل البيانات':'Computer Science / Data Analytics'}</span><span>{ar?'وضوح في الفكرة. عناية بالتفاصيل.':'Clarity in thought. Care in detail.'}</span></footer>
+  </div>
+  <script>
+   const button=document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+   function sync(){const light=document.documentElement.dataset.theme==='light';const ar=document.documentElement.lang==='ar';button?.setAttribute('aria-label',ar?(light?'تفعيل الوضع الداكن':'تفعيل الوضع الفاتح'):(light?'Switch to dark mode':'Switch to light mode'));}
+   if(button){button.hidden=false;sync();button.addEventListener('click',()=>{const value=document.documentElement.dataset.theme==='light'?'dark':'light';document.documentElement.dataset.theme=value;try{localStorage.setItem('theme',value)}catch{}sync()});}
+   function updateLanguageLinks(){
+     let id='';
+     try { id=decodeURIComponent(location.hash.slice(1)); } catch { /* malformed URL */ }
+     const targets = Array.from(document.querySelectorAll<HTMLElement>('[data-section]'));
+     const target = targets.find(item=>item.dataset.section===id)?.dataset.translation;
+     const shared = ['main','about','certifications-title'].includes(id) && document.getElementById(id);
+     document.querySelectorAll<HTMLAnchorElement>('[data-language]').forEach(link=>{
+       link.hash=target || (shared ? id : '');
+     });
+   }
+   updateLanguageLinks();
+   window.addEventListener('hashchange',updateLanguageLinks);
+   const menu=document.querySelector<HTMLDetailsElement>('.mobile-menu');
+   document.addEventListener('keydown',event=>{if(event.key==='Escape'&&menu?.open){menu.open=false;menu.querySelector('summary')?.focus();}});
+   document.addEventListener('click',event=>{if(menu?.open&&event.target instanceof Node&&!menu.contains(event.target))menu.open=false;});
+  </script>
+ </body>
+</html>

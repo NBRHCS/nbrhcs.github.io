@@ -1,0 +1,10 @@
+---
+import {profile} from '../../data/profile';
+import type {Locale} from '../../utils/urls';
+interface Props {locale:Locale}
+const {locale}=Astro.props;const ar=locale==='ar';
+---
+{profile.training.length>0 && <section class="section" aria-labelledby="training-title">
+ <div class="section-head"><h2 id="training-title">{ar?'التدريب الجامعي.':'University internship.'}</h2><span class="eyebrow">{ar?'دعم تقنية المعلومات':'IT support'}</span></div>
+ {profile.training.map(item=><div class="about-grid"><div><h3>{item.title[locale]}</h3><p class="muted">{item.organization[locale]}</p></div><ul class="training-list">{item.responsibilities[locale].map(text=><li>{text}</li>)}</ul></div>)}
+</section>}

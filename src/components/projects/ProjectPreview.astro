@@ -1,0 +1,11 @@
+---
+import ProjectDetail from '../../layouts/ProjectDetail.astro';
+import {projectSections} from '../../data/project-sections';
+import type {Locale} from '../../utils/urls';
+interface Props {locale:Locale}
+const {locale}=Astro.props;const ar=locale==='ar';
+const headings=projectSections.map(s=>({depth:2,slug:s.id,text:s[locale]}));
+---
+<ProjectDetail locale={locale} headings={headings}>
+ {projectSections.map(section=><section><h2 id={section.id}>{section[locale]}</h2><p class="muted">{ar?'موضع محتوى موثق لاحقًا. هذا نص توضيحي للقالب فقط، ولا يصف مشروعًا منفذًا.':'Reserved for documented content. This is a template placeholder, not a description of completed work.'}</p></section>)}
+</ProjectDetail>

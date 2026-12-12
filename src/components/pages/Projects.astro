@@ -1,0 +1,10 @@
+---
+import PageHeading from '../PageHeading.astro';
+import ProjectCard from '../projects/ProjectCard.astro';
+import {publishedProjects} from '../../utils/projects';
+import {localized,type Locale} from '../../utils/urls';
+interface Props {locale:Locale}
+const {locale}=Astro.props;const ar=locale==='ar';const projects=await publishedProjects(locale);
+---
+<PageHeading eyebrow={ar?'الأعمال':'Selected work'} title={ar?'السؤال أولًا. ثم التحليل.':'The question comes first.'} description={ar?'دراسات حالة توضح المشكلة، ومصادر البيانات، وخطوات التحليل وحدوده.':'Case studies that make the problem, data sources, analytical process and limitations clear.'}/>
+{projects.length ? <section class="section project-list" aria-label={ar?'دراسات الحالة':'Case studies'}>{projects.map(project=><ProjectCard heading="h2" project={project}/>)}</section> : <section class="empty-state"><h2>{ar?'لا توجد مشاريع منشورة بعد.':'No published projects yet.'}</h2><p class="muted">{ar?'ستظهر هنا الأعمال بعد اكتمالها وتوثيق مصادرها ونتائجها.':'Work will appear here once it is complete and its sources and findings are documented.'}</p><a class="text-link" href={localized(locale,'about/')}>{ar?'تعرّف على خلفيتي':'Explore my background'}</a></section>}

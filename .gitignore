@@ -1,0 +1,25 @@
+node_modules/
+dist/
+.astro/
+.env*
+!.env.example
+playwright-report/
+test-results/
+private/
+src/content/projects/qa-pipeline-fixture/
+src/content/projects/qa-draft-fixture/
+src/content/certifications/qa-certificate-fixture/
+src/content/certifications/qa-pending-fixture/
+.DS_Store
+
+# Local review material and generated evidence
+docs/**
+!docs/deployment.md
+!docs/content-guide.md
+!docs/release-checklist.md
+!docs/repository-publication-review.md
+*.zip
+*.log
+*.pdf
+!docs/certificate-template.json.example
+!docs/project-template.mdx.example

@@ -1,0 +1,34 @@
+---
+import Certifications from '../sections/Certifications.astro';
+import Training from '../sections/Training.astro';
+import PageHeading from '../PageHeading.astro';
+import {profile} from '../../data/profile';
+import {resumeFor} from '../../utils/profile-validation';
+import {publishedProjects} from '../../utils/projects';
+import {localized,withBase,type Locale} from '../../utils/urls';
+interface Props {locale:Locale}
+const {locale}=Astro.props;const ar=locale==='ar';
+const projects=await publishedProjects(locale);
+const resume=resumeFor(locale);
+---
+<PageHeading eyebrow={ar?'السيرة الذاتية':'Resume'} title={profile.name[locale]} description={ar?'علوم الحاسب / تحليل البيانات':'Computer Science / Data Analytics'}/>
+<div class="resume-sheet">
+ <div class="resume-links" dir="ltr">
+ {profile.email && <a dir="ltr" href={`mailto:${profile.email}`}>{profile.email}</a>}
+ {profile.social.map(link=><a href={link.url}>{link.label}</a>)}
+ </div>
+ <section class="resume-row"><h2>{ar?'التوجه المهني':'Career focus'}</h2><p>{ar?'أسعى لفرصة محلل بيانات مبتدئ. تشمل تجربتي فحص البيانات باستخدام معرفتي بـ Excel وSQL ودعم المستخدمين في بيئة مستشفى.':'Seeking a junior Data Analyst role with experience examining data using Excel and SQL knowledge and providing IT support in a hospital.'}</p></section>
+ <section class="resume-row"><h2>{ar?'التعليم':'Education'}</h2><div><h3>{profile.university[locale]}</h3><p class="muted">{profile.educationStatus[locale]}</p></div></section>
+ <section class="resume-row"><h2>{ar?'التقنيات المدروسة':'Technologies studied'}</h2><div>{profile.skills.map(group=><div class="resume-skill"><h3>{group[locale]}</h3><p class="muted" dir="ltr">{group.items.join(' · ')}</p></div>)}</div></section>
+ {projects.map(({data})=>
+  <section class="resume-row">
+   <h2>{ar?'المشاريع':'Projects'}</h2>
+   <div><h3><a href={localized(locale,'projects/'+data.slug+'/')}>{data.title}</a></h3>
+   <p>{data.summary}</p><p>{data.keyFindings[0]}</p></div>
+  </section>)}
+</div>
+{resume && <section class="section"><h2>{ar?'نسخة PDF':'PDF version'}</h2><a class="button mt-6" href={withBase(resume)} download>{ar?'تحميل السيرة الذاتية':'Download resume'}</a></section>}
+
+<Training locale={locale}/>
+
+<Certifications locale={locale}/>
