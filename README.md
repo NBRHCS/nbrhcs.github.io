@@ -1,6 +1,6 @@
-# Muath Alharthi · 1.0.0-rc.2
+# Muath Alharthi · 1.0.0
 
-موقع مهني ثابت بالإنجليزية والعربية. النسخة للمراجعة المحلية، مع تعطيل فهرسة محركات البحث افتراضيًا.
+موقع مهني ثابت بالإنجليزية والعربية. [الموقع الرسمي](https://nbrhcs.github.io/) · [الفحوص](https://github.com/NBRHCS/nbrhcs.github.io/actions). النشر يدوي عبر GitHub Pages، والفهرسة معطّلة افتراضيًا في المعاينات.
 
 ## التشغيل
 استخدم Node.js 22.24.0 كما في .nvmrc، ثم npm ci وnpm run dev. استخدم npm run build ثم npm run preview لمعاينة البناء.

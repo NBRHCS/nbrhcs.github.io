@@ -1,6 +1,6 @@
 import {chromium} from '@playwright/test';
 import {mkdir,writeFile} from 'node:fs/promises';
-const destination='docs/previews/1.0.0-rc.2';await mkdir(destination,{recursive:true});
+const destination='docs/previews/1.0.0';await mkdir(destination,{recursive:true});
 const browser=await chromium.launch({channel:process.env.CHROME_CHANNEL});const page=await browser.newPage();const captures=[];
 try{
  for(const [name,route] of [['home',''],['projects','projects/'],['datarefiner','projects/datarefiner/'],['about','about/'],['resume','resume/'],['contact','contact/'],['404','404/']])

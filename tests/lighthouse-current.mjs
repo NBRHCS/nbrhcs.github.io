@@ -2,7 +2,7 @@ import lighthouse from 'lighthouse';
 import {chromium} from 'playwright';
 import {mkdir,writeFile} from 'node:fs/promises';
 
-const destination='docs/lighthouse/1.0.0-rc.2';
+const destination='docs/lighthouse/1.0.0';
 await mkdir(destination,{recursive:true});
 const port=Number(process.env.LH_PORT || 9347);
 const chrome=await chromium.launch({channel:process.env.CHROME_CHANNEL,executablePath:process.env.CHROME_PATH,args:['--remote-debugging-port='+port]});

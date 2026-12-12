@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.0 · 2026-12-12
+- Prepared the bilingual static site for https://nbrhcs.github.io/ with a manual Pages workflow.
+- Fixed an indexing bug where the shell string false could be interpreted as enabled. Validated both modes.
+- Passed 45 Linux browser tests across Chromium, Firefox and WebKit. [Validation run](https://github.com/NBRHCS/nbrhcs.github.io/actions/runs/49011715729).
+- npm audit reported five moderate affected packages via css-what 7.0.0. Review dependency updates before the next deployment. Do not force incompatible upgrades.
+- GitHub ran the checkout/setup actions under Node 24 with a runtime deprecation warning. The project uses Node 22.24.0.
+
 ## 1.0.0-rc.2 · 2026-12-12
 - Separated public sources from private review evidence.
 - Matched translated case-study sections and corrected English 404 links.
