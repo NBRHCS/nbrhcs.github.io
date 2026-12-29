@@ -1,10 +1,11 @@
-# قائمة ملفات المستودع المقترحة · RC.2
+# قائمة ملفات المستودع المقترحة · 1.1.0 review
 
 تحتوي على البريد المهني وروابط الحسابات والشهادة المعتمدة. تستبعد التقارير الخام والمستندات الخاصة ومجلدات البناء والاعتماديات. الملفات المسموح بها في هذه الحزمة هي فقط
 
 - .env.example
 - .github/workflows/ci.yml
 - .github/workflows/pages.yml
+- .gitattributes
 - .gitignore
 - .nvmrc
 - CHANGELOG.md
@@ -17,11 +18,14 @@
 - docs/project-template.mdx.example
 - docs/release-checklist.md
 - docs/repository-publication-review.md
+- docs/v1.1.0-review.md
 - package-lock.json
 - package.json
 - playwright.config.ts
 - public/.nojekyll
 - public/favicon.svg
+- public/resume/Muath-Alharthi-CV-EN.pdf
+- public/resume/Muath-Alharthi-CV-AR.pdf
 - public/licenses/bodoni-moda.txt
 - public/licenses/cormorant-garamond.txt
 - public/licenses/ibm-plex-sans-arabic.txt
@@ -51,6 +55,8 @@
 - src/content/certifications/google-data-analytics/certificate.json
 - src/content/certifications/google-data-analytics/certificate.webp
 - src/content/projects/README.md
+- src/content/projects/cyclistic/ar.mdx
+- src/content/projects/cyclistic/en.mdx
 - src/content/projects/datarefiner/ar.mdx
 - src/content/projects/datarefiner/en.mdx
 - src/data/pages.ts

@@ -1,0 +1,64 @@
+---
+slug: cyclistic-bike-share-analysis
+title: "Cyclistic Bike-Share Analysis"
+summary: "Google Data Analytics capstone: comparing annual-member and casual rides to inform membership acquisition experiments."
+locale: en
+translationKey: cyclistic
+status: published
+featured: true
+category: "Data analytics · Capstone case study"
+tools: [Python, Pandas, Matplotlib, Jupyter]
+publishedAt: 2026-12-29
+repository: "https://github.com/NBRHCS/Cyclistic-Bike-Share-Analysis"
+keyFindings:
+  - "Analyzed 5,649,082 retained rides across ten available months; 36.17% were casual rides."
+  - "Casual rides averaged 18.19 minutes versus 12.17 for members, with a higher weekend share (37.67% vs 23.80%)."
+---
+
+## Business problem
+
+Cyclistic is the fictional bike-share business in the Google Data Analytics capstone. The business task is to compare annual-member and casual ride behavior and inform campaigns that encourage annual membership. The recommendations are intended for Lily Moreno, the marketing team and executive stakeholders.
+
+## Dataset and preparation
+
+The source is real public [Divvy trip data](https://divvy-tripdata.s3.amazonaws.com/index.html), subject to the [data license terms](https://www.divvybikes.com/data-license-agreement). The analysis covers December 2025 and February–October 2026 (ten complete source months), not a full year. Each row is a trip rather than a unique customer.
+
+Using Python and pandas, I merged and checked file schemas, removed 35 exact duplicate rows, converted timestamps and calculated ride durations. I excluded 150,897 rides outside the inclusive 1–1,440 minute bounds and 22 starts in incomplete months. The final dataset retained 5,649,082 of 5,800,036 rows (97.40%). Missing station fields were retained for non-location analysis. The duration thresholds are assumptions; exclusion rates differ between members (2.14%) and casual rides (3.41%).
+
+## Key results and visual interpretation
+
+<div className="case-table" tabIndex={0} role="region" aria-label="Ride metrics by rider category">
+  <table>
+    <thead>
+      <tr><th scope="col">Metric</th><th scope="col">Annual member</th><th scope="col">Casual</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">Rides</th><td dir="ltr">3,605,801</td><td dir="ltr">2,043,281</td></tr>
+      <tr><th scope="row">Share of all rides</th><td dir="ltr">63.83%</td><td dir="ltr">36.17%</td></tr>
+      <tr><th scope="row">Mean duration (minutes)</th><td dir="ltr">12.17</td><td dir="ltr">18.19</td></tr>
+      <tr><th scope="row">Median duration (minutes)</th><td dir="ltr">8.79</td><td dir="ltr">11.26</td></tr>
+      <tr><th scope="row">Weekend share</th><td dir="ltr">23.80%</td><td dir="ltr">37.67%</td></tr>
+      <tr><th scope="row">Electric-bike share</th><td dir="ltr">69.60%</td><td dir="ltr">75.57%</td></tr>
+      <tr><th scope="row">08:00 share</th><td dir="ltr">7.18%</td><td dir="ltr">3.52%</td></tr>
+      <tr><th scope="row">17:00 share</th><td dir="ltr">10.79%</td><td dir="ltr">9.49%</td></tr>
+    </tbody>
+  </table>
+</div>
+
+Time and bike-type shares use each rider category's retained rides as the denominator. Members peak on Tuesday; casual rides peak on Saturday. A distinct member morning peak and a higher casual weekend share are consistent with commute/leisure hypotheses, but trip purpose is not measured. Casual volume peaks in July (345,551 rides); member volume peaks in August (511,009 rides). Explore the [six charts](https://github.com/NBRHCS/Cyclistic-Bike-Share-Analysis/tree/main/visualizations) and the [stakeholder report (PDF)](https://github.com/NBRHCS/Cyclistic-Bike-Share-Analysis/blob/main/reports/Cyclistic_Case_Study_Compatible.pdf) for the detailed analysis.
+
+## Recommendations
+
+1. Test seasonal membership acquisition campaigns before and during summer using a randomized holdout.
+2. Evaluate fleet availability and benefit costs, then test electric-bike membership messaging.
+3. Test commute-oriented versus leisure-oriented messages, including weekend exposure for casual audiences.
+
+Measure incremental conversions and acquisition cost against a control group. These are proposed experiments, not measured campaign outcomes.
+
+## Limitations
+
+The trip-level data do not establish unique customers, trip purpose, prices, revenues or membership conversion. Monthly coverage is incomplete, raw monthly totals are not adjusted for weather or calendar day counts, and missing station fields limit location analysis. No causal effect is inferred.
+
+## Scope and reproducibility
+
+This is an educational portfolio case study, not professional work for Divvy. AI assisted learning, code guidance, review and formatting; I ran the original analysis locally. Results were reconciled from saved outputs. The reorganized portfolio notebook still requires a full-data clean run before claiming reproducibility; the source CSVs are not included.

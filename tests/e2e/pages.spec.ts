@@ -1,6 +1,6 @@
 import {test,expect} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-const routes=['projects/','projects/datarefiner/','about/','resume/','contact/','404/'];
+const routes=['projects/','projects/datarefiner/','projects/cyclistic-bike-share-analysis/','about/','resume/','contact/','404/'];
 for(const locale of ['en','ar'])test(locale+': all pages, themes, mobile and accessibility',async({page})=>{
  for(const route of routes){
   await page.goto('/'+(locale==='ar'?'ar/':'')+(locale==='en'&&route==='404/'?'404.html':route));
