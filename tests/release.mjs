@@ -1,7 +1,16 @@
 import {readFile,readdir,access,stat} from 'node:fs/promises';
 import {resolve,join} from 'node:path';
 import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+import {pathToFileURL} from 'node:url';
 import {siteSettings} from '../config/site.mjs';
+// SEC-01: exercise the actual Astro-resolved SVGO, including its selector adapter.
+const astroRequire=createRequire(import.meta.resolve('astro'));
+const {optimize}=await import(pathToFileURL(astroRequire.resolve('svgo')).href);
+const sample=optimize('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><style>.shape{fill:red} .group > .hidden{display:none}</style><g class="group"><rect class="shape" width="10" height="10"/><circle class="hidden" cx="5" cy="5" r="1"/></g></svg>',{multipass:true});
+assert.match(sample.data,/red|#f00/,'SVG CSS style preserved');
+assert.doesNotMatch(sample.data,/<circle/,'Hidden SVG node removed via compound selector');
+assert.match(optimize(await readFile('public/favicon.svg','utf8')).data,/^<svg/,'Portfolio favicon optimizes');
 const root=resolve('dist');const base=process.env.BASE_PATH||'/';
 const settings=siteSettings();
 assert.equal(siteSettings({}).indexing,false);

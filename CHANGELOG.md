@@ -5,8 +5,8 @@
 - Updated the professional email on both language versions, including contact and resume.
 - Pinned GitHub Actions to verified Node 24-compatible revisions; retained project Node 22 and manual, main-only Pages deployment.
 - Extended static release, localization, accessibility and browser tests for both projects.
-- Dependency audit remains blocked by unresolved transitive advisories (four moderate and two high affected packages); no incompatible downgrade or audit bypass.
-- The project files, original charts and report are held for separate private-repository upload and publication approval. See [review report](docs/v1.1.0-review.md).
+- Addressed SVGO transitive security advisories via scoped temporary patched-version overrides; clean npm audit reports zero vulnerabilities. Added an SVG selector regression check; remote CI must confirm the revised dependency tree. Prior validation passed all 54 browser tests and failed only the old audit.
+- The project files, original charts and replacement compatible PDF are held for separate private-repository upload and publication approval. See [review report](docs/v1.1.0-review.md).
 
 ## 1.0.0 · 2026-12-12
 - Prepared the bilingual static site for https://nbrhcs.github.io/ with a manual Pages workflow.
