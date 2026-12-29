@@ -17,9 +17,11 @@ const resume=resumeFor(locale);
  {profile.email && <a dir="ltr" href={`mailto:${profile.email}`}>{profile.email}</a>}
  {profile.social.map(link=><a href={link.url}>{link.label}</a>)}
  </div>
- <section class="resume-row"><h2>{ar?'التوجه المهني':'Career focus'}</h2><p>{ar?'أسعى لفرصة محلل بيانات مبتدئ. تشمل تجربتي فحص البيانات باستخدام معرفتي بـ Excel وSQL ودعم المستخدمين في بيئة مستشفى.':'Seeking a junior Data Analyst role with experience examining data using Excel and SQL knowledge and providing IT support in a hospital.'}</p></section>
+ <section class="resume-row"><h2>{ar?'التوجه المهني':'Career focus'}</h2><p>{ar?'طالب علوم حاسب بجامعة الطائف، حاصل على شهادة Google المهنية في تحليل البيانات، ولدي تجربة أكاديمية في جودة البيانات وتحليلها. أسعى لفرصة محلل بيانات مبتدئ.':'Computer Science degree candidate at Taif University, Google Data Analytics Professional Certificate holder, with academic project experience in data quality and analysis. Seeking an entry-level Data Analyst role.'}</p></section>
  <section class="resume-row"><h2>{ar?'التعليم':'Education'}</h2><div><h3>{profile.university[locale]}</h3><p class="muted">{profile.educationStatus[locale]}</p></div></section>
- <section class="resume-row"><h2>{ar?'التقنيات المدروسة':'Technologies studied'}</h2><div>{profile.skills.map(group=><div class="resume-skill"><h3>{group[locale]}</h3><p class="muted" dir="ltr">{group.items.join(' · ')}</p></div>)}</div></section>
+ <section class="resume-row"><h2>{ar?'التقنيات المدروسة':'Technologies studied'}</h2><div><p>{profile.skillSummary[locale]}</p>{profile.skills.map(group=><div class="resume-skill"><h3>{group[locale]}</h3><p class="muted" dir="ltr">{group.items.join(' · ')}</p></div>)}</div></section>
+ <section class="resume-row"><h2>{ar?'المهارات التحليلية والمهنية':'Analytical & professional skills'}</h2><div><p>{profile.analyticalSkills[locale]}</p><p>{profile.professionalSkills[locale]}</p></div></section>
+ <section class="resume-row"><h2>{ar?'اللغات':'Languages'}</h2><p>{profile.languages[locale]}</p></section>
  {projects.map(({data})=>
   <section class="resume-row">
    <h2>{ar?'المشاريع':'Projects'}</h2>
@@ -27,7 +29,7 @@ const resume=resumeFor(locale);
    <p>{data.summary}</p><p>{data.keyFindings[0]}</p></div>
   </section>)}
 </div>
-{resume && <section class="section"><h2>{ar?'نسخة PDF':'PDF version'}</h2><a class="button mt-6" href={withBase(resume)} download>{ar?'تحميل السيرة الذاتية':'Download resume'}</a></section>}
+{resume && <section class="section resume-download"><h2>{ar?'نسخة PDF':'PDF version'}</h2><a class="button mt-6" href={withBase(resume)} download>{ar?'تحميل السيرة الذاتية':'Download resume'}</a></section>}
 
 <Training locale={locale}/>
 

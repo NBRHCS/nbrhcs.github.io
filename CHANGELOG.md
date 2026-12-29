@@ -1,6 +1,7 @@
 # Changelog
 
 ## 1.1.0 · 2026-12-29 · pending review (not deployed)
+- Added bilingual public CV V2.5 PDFs with the mobile number permanently removed and portfolio link included. Updated the verified resume content and expected graduation date; original job-application PDFs remain private.
 - Added the bilingual Cyclistic capstone case study with verified saved aggregate results, methodology, recommendations, limitations and an accessible comparison table. Cyclistic is the featured project; DataRefiner remains available.
 - Updated the professional email on both language versions, including contact and resume.
 - Pinned GitHub Actions to verified Node 24-compatible revisions; retained project Node 22 and manual, main-only Pages deployment.

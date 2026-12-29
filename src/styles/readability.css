@@ -48,3 +48,11 @@ html[lang='ar'] .certificate-row h3{line-height:1.65}
 }
 
 .resume-links {display:flex; flex-wrap:wrap; gap:.5rem 1rem; overflow-wrap:anywhere}
+
+/* The downloadable CV is a separate one-page PDF; keep the web resume printable as well. */
+@media print {
+ body:has(.resume-sheet) .resume-download{display:none!important}
+ body:has(.resume-sheet) main *{font-size:9.5pt!important;line-height:1.2!important;margin-block:1pt!important;gap:3pt!important}
+ body:has(.resume-sheet) main :is(h1,h2){font-size:12pt!important}
+ body:has(.resume-sheet) .resume-row{grid-template-columns:1fr 3fr}
+}

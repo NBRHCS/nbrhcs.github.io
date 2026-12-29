@@ -21,6 +21,8 @@ docs/**
 *.zip
 *.log
 *.pdf
+!public/resume/Muath-Alharthi-CV-EN.pdf
+!public/resume/Muath-Alharthi-CV-AR.pdf
 !docs/certificate-template.json.example
 !docs/project-template.mdx.example
 

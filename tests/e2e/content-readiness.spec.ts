@@ -9,10 +9,10 @@ test('Arabic readability and factual content',async({page})=>{
  await page.evaluate(()=>document.documentElement.style.fontSize='125%');expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
  await expect(page.locator('.review-note,.work-preview')).toHaveCount(0);
 });
-test('real project, no unfinished credentials or resume downloads',async({page})=>{
+test('real project, no unfinished credentials and reviewed resume download',async({page})=>{
  await page.goto('/projects/datarefiner/');await expect(page.locator('main')).toContainText('not benchmarks independently rerun');
  await expect(page.locator('main')).toContainText('My contribution');await expect(page.locator('main')).not.toContainText('Cyclistic');
- await page.goto('/resume/');await expect(page.locator('main')).toContainText('Children’s Hospital');await expect(page.locator('a[download]')).toHaveCount(0);
+ await page.goto('/resume/');await expect(page.locator('main')).toContainText('Children’s Hospital');await expect(page.locator('a[download]')).toHaveAttribute('href','/resume/Muath-Alharthi-CV-EN.pdf');
  await page.goto('/contact/');await expect(page.locator('main a[href="https://github.com/NBRHCS"]')).toBeVisible();
 });
 test('reduced motion and local metadata',async({page})=>{
@@ -32,6 +32,11 @@ test('Cyclistic bilingual pages, project listing, resume and private link gate',
   await expect(page.locator('a[href*="github.com/NBRHCS/Cyclistic-Bike-Share-Analysis"]')).toHaveCount(0);
   await page.goto(prefix+'resume/');
   await expect(page.locator('main a[href^="mailto:"]')).toHaveAttribute('href','mailto:csmuathalharthi@gmail.com');
+  const pdf=page.locator('main a[download]');
+  const file='/resume/Muath-Alharthi-CV-'+(prefix==='/ar/'?'AR':'EN')+'.pdf';
+  await expect(pdf).toHaveAttribute('href',file);
+  const response=await page.request.get(file);expect(response.ok()).toBeTruthy();
+  expect((await response.body()).subarray(0,5).toString()).toBe('%PDF-');
   await expect(page.locator('main a[href="'+prefix+'projects/cyclistic-bike-share-analysis/"]')).toBeVisible();
  }
 });

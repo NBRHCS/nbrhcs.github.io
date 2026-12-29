@@ -5,6 +5,7 @@
 - .env.example
 - .github/workflows/ci.yml
 - .github/workflows/pages.yml
+- .gitattributes
 - .gitignore
 - .nvmrc
 - CHANGELOG.md
@@ -23,6 +24,8 @@
 - playwright.config.ts
 - public/.nojekyll
 - public/favicon.svg
+- public/resume/Muath-Alharthi-CV-EN.pdf
+- public/resume/Muath-Alharthi-CV-AR.pdf
 - public/licenses/bodoni-moda.txt
 - public/licenses/cormorant-garamond.txt
 - public/licenses/ibm-plex-sans-arabic.txt
