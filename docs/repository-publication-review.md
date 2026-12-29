@@ -1,4 +1,4 @@
-# قائمة ملفات المستودع المقترحة · RC.2
+# قائمة ملفات المستودع المقترحة · 1.1.0 review
 
 تحتوي على البريد المهني وروابط الحسابات والشهادة المعتمدة. تستبعد التقارير الخام والمستندات الخاصة ومجلدات البناء والاعتماديات. الملفات المسموح بها في هذه الحزمة هي فقط
 
@@ -17,6 +17,7 @@
 - docs/project-template.mdx.example
 - docs/release-checklist.md
 - docs/repository-publication-review.md
+- docs/v1.1.0-review.md
 - package-lock.json
 - package.json
 - playwright.config.ts
@@ -51,6 +52,8 @@
 - src/content/certifications/google-data-analytics/certificate.json
 - src/content/certifications/google-data-analytics/certificate.webp
 - src/content/projects/README.md
+- src/content/projects/cyclistic/ar.mdx
+- src/content/projects/cyclistic/en.mdx
 - src/content/projects/datarefiner/ar.mdx
 - src/content/projects/datarefiner/en.mdx
 - src/data/pages.ts

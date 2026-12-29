@@ -9,7 +9,7 @@ for(const env of [{ALLOW_INDEXING:'true'},{SITE_URL:'https://example.org/x'},{BA
 const files=await readdir(root,{recursive:true});const htmlFiles=files.filter(x=>x.endsWith('.html'));let links=0;
 for(const name of htmlFiles){
  const html=await readFile(join(root,name),'utf8');
- assert(!/LAYOUT PREVIEW ONLY|Placeholder|QA_CERTIFICATE_ONLY|QA_RENDERED_MDX_ONLY|Local preview ·|astro-dev-toolbar|Cyclistic/.test(html),name+' contains unfinished or development content');
+ assert(!/LAYOUT PREVIEW ONLY|Placeholder|QA_CERTIFICATE_ONLY|QA_RENDERED_MDX_ONLY|Local preview ·|astro-dev-toolbar/.test(html),name+' contains unfinished or development content');
  assert(html.includes('property="og:image"')&&html.includes('rel="canonical"'),name+' metadata');
  for(const [,href] of html.matchAll(/href="([^"]*#[^"]+)"/g)){
    if(!href.startsWith('#')&&!href.startsWith(base))continue;
@@ -32,6 +32,13 @@ for(const name of htmlFiles){
 assert(!files.some(x=>/design-review|project-preview|\.map$|\.mdx$|\.env|DataRefiner-Defense/.test(x)));
 const sitemap=await readFile(join(root,'sitemap.xml'),'utf8');assert(!/404|design-review|project-preview/.test(sitemap));
 assert(sitemap.includes('/ar/projects/datarefiner/'));
+for(const prefix of ['', 'ar/']){
+ const page=await readFile(join(root,prefix,'projects/cyclistic-bike-share-analysis/index.html'),'utf8');
+ assert(page.includes('5,649,082') && page.includes('36.17%'),'Cyclistic verified findings');
+ assert(sitemap.includes('/'+prefix+'projects/cyclistic-bike-share-analysis/'));
+ assert(!page.includes('github.com/NBRHCS/Cyclistic-Bike-Share-Analysis'),'Do not expose private repository URL before approval');
+}
+for(const name of htmlFiles){ const html=await readFile(join(root,name),'utf8'); assert(!html.toLowerCase().includes('kingwor2016@gmail.com'),'Old email in '+name); }
 const robots=await readFile(join(root,'robots.txt'),'utf8');assert(robots.includes(settings.indexing?'Allow: /':'Disallow: /'));
 for(const locale of ['en','ar'])await access(join(root,'social','og-'+locale+'.png'));
 console.log('PASS: '+htmlFiles.length+' HTML pages, '+links+' local links/assets, metadata, safe indexing configuration, sitemap, robots and clean production output.');

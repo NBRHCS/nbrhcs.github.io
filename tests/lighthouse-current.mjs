@@ -2,13 +2,14 @@ import lighthouse from 'lighthouse';
 import {chromium} from 'playwright';
 import {mkdir,writeFile} from 'node:fs/promises';
 
-const destination='docs/lighthouse/1.0.0';
+const destination='docs/lighthouse/1.1.0';
 await mkdir(destination,{recursive:true});
 const port=Number(process.env.LH_PORT || 9347);
 const chrome=await chromium.launch({channel:process.env.CHROME_CHANNEL,executablePath:process.env.CHROME_PATH,args:['--remote-debugging-port='+port]});
 const summary=[];
 try{
- for(const [name,path,desktop] of [['en-mobile','/',false],['ar-mobile','/ar/',false],['en-desktop','/',true],['ar-desktop','/ar/',true],...['projects','projects/datarefiner','about','resume','contact'].map(route=>[route.replace('/','-'),'/'+route+'/',false])]){
+ for(const [name,path,desktop] of [['en-mobile','/',false],['ar-mobile','/ar/',false],['en-desktop','/',true],['ar-desktop','/ar/',true],...['projects','projects/datarefiner','projects/cyclistic-bike-share-analysis','ar/projects/cyclistic-bike-share-analysis','about','resume','contact'].map(route=>[route.replaceAll('/','-'),'/'+route+'/',false])]){
+  if(process.env.LH_FILTER && !name.includes(process.env.LH_FILTER))continue;
   const config=desktop?{extends:'lighthouse:default',settings:{formFactor:'desktop',screenEmulation:{mobile:false,width:1440,height:1000,deviceScaleFactor:1,disabled:false},throttling:{rttMs:40,throughputKbps:10240,cpuSlowdownMultiplier:1,requestLatencyMs:0,downloadThroughputKbps:0,uploadThroughputKbps:0}}}:undefined;
   const result=await lighthouse(`${process.env.PREVIEW_URL || 'http://127.0.0.1:4321'}${path}`,{port,output:['json','html'],logLevel:'error',onlyCategories:['performance','accessibility','best-practices','seo']},config);
   if(!result || result.lhr.runtimeError)throw new Error(JSON.stringify(result?.lhr.runtimeError));

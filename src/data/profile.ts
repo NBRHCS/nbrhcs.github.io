@@ -19,7 +19,7 @@ export const profile = {
     }
   }],
   // Add only verified, approved public links and documents.
-  email: 'Kingwor2016@gmail.com' as string | null,
+  email: 'csmuathalharthi@gmail.com' as string | null,
   resume: {en:null as string | null,ar:null as string | null},
   social: [{label:'GitHub',url:'https://github.com/NBRHCS'},{label:'LinkedIn',url:'https://www.linkedin.com/in/muath-muslih-alharthi/'}] as { label: string; url: string }[],
 };

@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.0 · 2026-12-29 · pending review (not deployed)
+- Added the bilingual Cyclistic capstone case study with verified saved aggregate results, methodology, recommendations, limitations and an accessible comparison table. Cyclistic is the featured project; DataRefiner remains available.
+- Updated the professional email on both language versions, including contact and resume.
+- Pinned GitHub Actions to verified Node 24-compatible revisions; retained project Node 22 and manual, main-only Pages deployment.
+- Extended static release, localization, accessibility and browser tests for both projects.
+- Dependency audit remains blocked by unresolved transitive advisories (four moderate and two high affected packages); no incompatible downgrade or audit bypass.
+- The project files, original charts and report are held for separate private-repository upload and publication approval. See [review report](docs/v1.1.0-review.md).
+
 ## 1.0.0 · 2026-12-12
 - Prepared the bilingual static site for https://nbrhcs.github.io/ with a manual Pages workflow.
 - Fixed an indexing bug where the shell string false could be interpreted as enabled. Validated both modes.

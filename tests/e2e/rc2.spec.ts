@@ -1,14 +1,14 @@
 import {test,expect} from '@playwright/test';
 
-for (const width of [390,1440]) test('Translated case study anchors '+width, async ({page})=>{
+for (const slug of ['datarefiner','cyclistic-bike-share-analysis']) for (const width of [390,1440]) test('Translated case study anchors '+slug+' '+width, async ({page})=>{
   await page.emulateMedia({reducedMotion:'reduce'});
   await page.setViewportSize({width,height:900});
-  await page.goto('/projects/datarefiner/');
+  await page.goto('/projects/'+slug+'/');
   const links=page.locator('.toc a');
-  expect(await links.count()).toBe(6);
+  const count=await links.count(); expect(count).toBe(6);
   for (const theme of ['dark','light']){
     if(theme==='light') await page.locator('[data-theme-toggle]').click();
-    for(let i=0;i<6;i++){
+    for(let i=0;i<count;i++){
       await links.nth(i).click();
       for(const lang of ['ar','en']){
         if(width<500) await page.locator('summary').click();
@@ -36,7 +36,7 @@ test('404 locale pair and manual email copy',async({page})=>{
 test('200% text and successful clipboard feedback',async ({page})=>{
  for(const prefix of ['/','/ar/']){
    await page.setViewportSize({width:1280,height:900});
-   for(const route of ['','projects/','projects/datarefiner/','resume/','about/','contact/']){
+   for(const route of ['','projects/','projects/datarefiner/','projects/cyclistic-bike-share-analysis/','resume/','about/','contact/']){
      await page.goto(prefix+route);
      expect(await page.evaluate(()=>{
        document.documentElement.style.fontSize='200%';

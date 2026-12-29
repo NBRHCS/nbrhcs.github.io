@@ -5,3 +5,9 @@
 html[lang='ar'] .empty-state h2,html[lang='ar'] .project-row :is(h2,h3),html[lang='ar'] .resume-row h2{line-height:1.65}
 @media(max-width:767px){.project-row:has(img),.case-layout,.resume-row{grid-template-columns:1fr;gap:2rem}.case-layout{padding-top:1rem}.toc{position:static;border-block:1px solid var(--border);padding-block:1.5rem}.toc ul{columns:2;column-gap:1.5rem}.toc li{break-inside:avoid}.toc a{font-size:.875rem}.resume-row{gap:1rem}.empty-state{padding-block:2.5rem}.contact-content .empty-state{margin-bottom:1rem}}
 @media print{.nav,.review-note,.footer,.skip,.actions{display:none!important}body{background:white;color:black}.resume-sheet{max-width:none}.resume-row{break-inside:avoid}}
+
+/* Keep the data table semantic; allow keyboard-accessible horizontal scrolling on narrow screens. */
+.prose .case-table{max-width:100%;overflow-x:auto;margin-block:1.4rem}
+.prose .case-table table{display:table;width:100%;max-width:none;overflow:visible;border-collapse:collapse}
+.prose .case-table th{text-align:start}
+.prose .case-table td{text-align:end}

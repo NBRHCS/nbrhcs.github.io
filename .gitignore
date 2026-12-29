@@ -23,3 +23,5 @@ docs/**
 *.pdf
 !docs/certificate-template.json.example
 !docs/project-template.mdx.example
+
+!docs/v1.1.0-review.md
