@@ -7,7 +7,7 @@
 - Pinned GitHub Actions to verified Node 24-compatible revisions; retained project Node 22 and manual, main-only Pages deployment.
 - Extended static release, localization, accessibility and browser tests for both projects.
 - Addressed SVGO transitive security advisories via scoped temporary patched-version overrides; clean npm audit reports zero vulnerabilities. Added an SVG selector regression check; remote CI must confirm the revised dependency tree. Prior validation passed all 54 browser tests and failed only the old audit.
-- The project files, original charts and replacement compatible PDF are held for separate private-repository upload and publication approval. See [review report](docs/v1.1.0-review.md).
+- Added owner-approved bilingual Cyclistic repository, compatible PDF report and chart gallery links. Public repository visibility and anonymous access to all three linked destinations verified; no raw data or private source files are copied into the site. See [review report](docs/v1.1.0-review.md).
 
 ## 1.0.0 · 2026-12-12
 - Prepared the bilingual static site for https://nbrhcs.github.io/ with a manual Pages workflow.

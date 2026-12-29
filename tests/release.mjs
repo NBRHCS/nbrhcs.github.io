@@ -45,7 +45,7 @@ for(const prefix of ['', 'ar/']){
  const page=await readFile(join(root,prefix,'projects/cyclistic-bike-share-analysis/index.html'),'utf8');
  assert(page.includes('5,649,082') && page.includes('36.17%'),'Cyclistic verified findings');
  assert(sitemap.includes('/'+prefix+'projects/cyclistic-bike-share-analysis/'));
- assert(!page.includes('github.com/NBRHCS/Cyclistic-Bike-Share-Analysis'),'Do not expose private repository URL before approval');
+ for(const url of ['https://github.com/NBRHCS/Cyclistic-Bike-Share-Analysis','https://github.com/NBRHCS/Cyclistic-Bike-Share-Analysis/blob/main/reports/Cyclistic_Case_Study_Compatible.pdf','https://github.com/NBRHCS/Cyclistic-Bike-Share-Analysis/tree/main/visualizations']) assert(page.includes('href="'+url+'"'),'Missing approved Cyclistic link: '+url);
 }
 for(const name of htmlFiles){ const html=await readFile(join(root,name),'utf8'); assert(!html.toLowerCase().includes('kingwor2016@gmail.com'),'Old email in '+name); }
 const robots=await readFile(join(root,'robots.txt'),'utf8');assert(robots.includes(settings.indexing?'Allow: /':'Disallow: /'));

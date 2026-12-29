@@ -22,14 +22,14 @@ test('reduced motion and local metadata',async({page})=>{
  expect(await page.evaluate(()=>matchMedia('(prefers-reduced-motion: reduce)').matches)).toBeTruthy();
 });
 
-test('Cyclistic bilingual pages, project listing, resume and private link gate',async({page})=>{
+test('Cyclistic bilingual pages, project listing, resume and approved project links',async({page})=>{
  for(const prefix of ['/','/ar/']){
   await page.goto(prefix+'projects/');
   await expect(page.locator('main a[href="'+prefix+'projects/cyclistic-bike-share-analysis/"]').first()).toBeVisible();
   await page.goto(prefix+'projects/cyclistic-bike-share-analysis/');
   await expect(page.locator('main')).toContainText('5,649,082');
   await expect(page.locator('main')).toContainText('36.17%');
-  await expect(page.locator('a[href*="github.com/NBRHCS/Cyclistic-Bike-Share-Analysis"]')).toHaveCount(0);
+  for(const url of ['https://github.com/NBRHCS/Cyclistic-Bike-Share-Analysis','https://github.com/NBRHCS/Cyclistic-Bike-Share-Analysis/blob/main/reports/Cyclistic_Case_Study_Compatible.pdf','https://github.com/NBRHCS/Cyclistic-Bike-Share-Analysis/tree/main/visualizations']) await expect(page.locator('main a[href="'+url+'"]')).toBeVisible();
   await page.goto(prefix+'resume/');
   await expect(page.locator('main a[href^="mailto:"]')).toHaveAttribute('href','mailto:csmuathalharthi@gmail.com');
   const pdf=page.locator('main a[download]');
